@@ -2,7 +2,7 @@
 
 ## 项目简介
 
-SoulHealth AI 是一个基于 Vue 3 和 Element Plus 开发的心理健康管理系统，集成了情绪分析、咨询管理、知识文章等功能，旨在为用户提供全方位的心理健康服务。
+SoulHealth AI 是一个基于 Vue 3 和 Element Plus 开发的心理健康管理系统，集成了AI会话、情绪分析、咨询管理、知识文章等功能，旨在为用户提供全方位的心理健康服务。
 
 ## 技术栈
 
@@ -49,9 +49,9 @@ src/
 ├── styles/            # 全局样式
 ├── utils/             # 工具函数
 ├── views/             # 页面组件
-│   ├── AuthLayout.vue/  # 认证布局
-│   │   ├── components/   # 认证相关组件
-│   │   └── index.vue     # 认证布局主文件
+│   ├── AuthLayout.vue/  # 后台布局
+│   │   ├── components/   # 后台相关组件
+│   │   └── index.vue     # 后台布局主文件
 │   ├── FrontendConsultation/  # 前台咨询
 │   │   ├── components/         # 咨询相关组件
 │   │   └── index.vue           # 前台咨询页面
