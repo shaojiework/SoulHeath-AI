@@ -2,10 +2,12 @@
 import { logout } from '@/api/admin'
 import { useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
+import { useAdminStore } from '@/stores/admin'
+const adminStore = useAdminStore()
 
 const router = useRouter()
 const brandLogo = new URL('@/assets/images/机器人.png', import.meta.url).href
-const isLogin = localStorage.getItem('token') !== null
+const isLogin = adminStore.token !== null
 
 async function handleLogout() {
   ElMessageBox.confirm('确定退出登录吗？', '提示', {
@@ -15,8 +17,9 @@ async function handleLogout() {
   })
     .then(async () => {
       await logout()
-      localStorage.removeItem('token')
-      localStorage.removeItem('userInfo')
+      /* localStorage.removeItem('token')
+      localStorage.removeItem('userInfo') */
+      adminStore.removeAll()
       router.push('/auth/login')
     })
     .catch(() => {})

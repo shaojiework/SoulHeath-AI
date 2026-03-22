@@ -1,6 +1,8 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import router from '@/router'
+import { useAdminStore } from '@/stores/admin'
+const adminStore = useAdminStore()
 const instance = axios.create({
   baseURL: '/api',
   timeout: 10000
@@ -8,7 +10,8 @@ const instance = axios.create({
 
 instance.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('token')
+    // const token = localStorage.getItem('token')
+    const token = adminStore.token
     if (token) {
       config.headers.token = token
     }
@@ -28,7 +31,9 @@ instance.interceptors.response.use(
       if (data.code === '-1') {
         if (!config.url.includes('/login')) {
           ElMessage.error(data.msg || '登录过期，需重新登录')
-          localStorage.removeItem('token')
+          /* localStorage.removeItem('token')
+          localStorage.removeItem('userInfo') */
+          adminStore.removeAll()
           router.push('/auth/login')
         } else {
           ElMessage.error(data.msg || '登录过期，需重新登录')

@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAdminStore } from '@/stores/admin'
 
 const backendRoutes = [
   {
@@ -99,12 +100,12 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  const token = localStorage.getItem('token')
-  const userInfoStr = localStorage.getItem('userInfo')
-  const userInfo = userInfoStr ? JSON.parse(userInfoStr) : {} // 兜底空对象
+  const adminStore = useAdminStore()
+  const token = adminStore.token
+  const userInfo = adminStore.userInfo || {}
 
   if (token) {
-    // 处理 userType 不存在/非 1/2 的情况（兜底）
+    // 处理 userType 不存在/非 1/2 的情况
     const userType = userInfo.userType || 0
 
     // 管理员（userType=2）：仅限制「首次进入非后台页」重定向到 dashboard，已在后台页则允许导航

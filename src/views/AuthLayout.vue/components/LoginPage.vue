@@ -3,6 +3,9 @@ import { ref } from 'vue'
 import { login } from '@/api/admin'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
+import { useAdminStore } from '@/stores/admin'
+const adminStore = useAdminStore()
+
 const router = useRouter()
 const formRef = ref()
 const formData = ref({
@@ -27,8 +30,10 @@ const handleLogin = async () => {
   }
   loading.value = false
   ElMessage.success('登录成功')
-  localStorage.setItem('token', token)
-  localStorage.setItem('userInfo', JSON.stringify(userInfo))
+  /*  localStorage.setItem('token', token)
+  localStorage.setItem('userInfo', JSON.stringify(userInfo)) */
+  adminStore.setToken(token)
+  adminStore.setUserInfo(userInfo)
   if (userInfo.userType === 2) {
     router.push('/back/dashboard')
   } else {

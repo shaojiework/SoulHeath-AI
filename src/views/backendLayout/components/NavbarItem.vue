@@ -21,8 +21,9 @@ const handleCommand = (command) => {
     })
       .then(async () => {
         await logout()
-        localStorage.removeItem('token')
-        localStorage.removeItem('userInfo')
+        /* localStorage.removeItem('token')
+        localStorage.removeItem('userInfo') */
+        adminStore.removeAll()
         router.push('/auth/login')
       })
       .catch(() => {})

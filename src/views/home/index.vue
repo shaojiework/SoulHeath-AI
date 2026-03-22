@@ -1,4 +1,6 @@
 <script setup>
+import { useRouter } from 'vue-router'
+const router = useRouter()
 const robotImage = new URL('@/assets/images/robot-fill.png', import.meta.url)
   .href
 </script>
@@ -15,13 +17,18 @@ const robotImage = new URL('@/assets/images/robot-fill.png', import.meta.url)
           我们的AI助手可以帮助你识别和管理情绪，提供个性化的咨询服务。
         </p>
         <div class="hero-actions">
-          <el-button style="border-color: #fff" size="large">
+          <el-button
+            @click="router.push('/consultation')"
+            style="border-color: #fff"
+            size="large"
+          >
             开始倾诉，获得陪伴
           </el-button>
           <el-button
             color="transparent"
             style="border-color: #fff"
             size="large"
+            @click="router.push('/emotion-diary')"
           >
             记录心情，释放情感
           </el-button>

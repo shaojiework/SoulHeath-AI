@@ -10,6 +10,9 @@ import {
 import { ElMessage } from 'element-plus'
 import MarkdownRenderer from './components/MarkdownRenderer.vue'
 import { fetchEventSource } from '@microsoft/fetch-event-source'
+import { useAdminStore } from '@/stores/admin'
+
+const adminStore = useAdminStore()
 
 const imageRobot = new URL('@/assets/images/robot-fill.png', import.meta.url)
   .href
@@ -79,7 +82,7 @@ const getAiResponse = async (sessionId, userMessage) => {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Token: localStorage.getItem('token'),
+      Token: adminStore.token,
       Accept: 'text/event-stream'
     },
     body: JSON.stringify({
